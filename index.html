@@ -348,6 +348,8 @@
             transition:var(--transition); font-size:0.85rem;
         }
         .carousel-btn:hover { border-color:var(--accent-cyan); color:var(--accent-cyan); }
+        .carousel-btn.active { border-color:var(--accent-cyan); color:var(--accent-cyan); box-shadow:0 0 14px rgba(0,212,255,0.35); }
+        .carousel-btn.disabled { opacity:0.25; cursor:default; pointer-events:none; }
 
         /* PDF Modal */
         .modal-overlay {
@@ -801,10 +803,15 @@
                     <div class="cert-title">Workshop: Data Science with Python · TecNM</div>
                     <div class="cert-date">2023</div>
                 </div>
+                <div class="cert-card" onclick="openModal('constancias/const7.jpg','Oracle Certified Foundations Associate · Oracle Cloud Infrastructure 2025')">
+                    <div class="cert-preview"><img src="constancias/const7.jpg" alt="Oracle OCI certified 2025"></div>
+                    <div class="cert-title">Oracle Certified Foundations Associate · OCI</div>
+                    <div class="cert-date">2025</div>
+                </div>
             </div>
             <div class="carousel-controls">
-                <button class="carousel-btn" onclick="scrollCarousel(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-                <button class="carousel-btn" onclick="scrollCarousel(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                <button class="carousel-btn disabled" id="btnPrev" onclick="scrollCarousel(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="carousel-btn active" id="btnNext" onclick="scrollCarousel(1)"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
         </div>
     </div>
@@ -960,8 +967,24 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 /* ---- Carousel ---- */
 function scrollCarousel(dir) {
-    document.getElementById('carouselTrack').scrollBy({ left: dir * 240, behavior: 'smooth' });
+    const track = document.getElementById('carouselTrack');
+    track.scrollBy({ left: dir * 240, behavior: 'smooth' });
+    setTimeout(updateCarouselBtns, 320);
 }
+
+function updateCarouselBtns() {
+    const track = document.getElementById('carouselTrack');
+    const prev = document.getElementById('btnPrev');
+    const next = document.getElementById('btnNext');
+    const atStart = track.scrollLeft <= 4;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    prev.classList.toggle('disabled', atStart);
+    prev.classList.toggle('active', !atStart);
+    next.classList.toggle('disabled', atEnd);
+    next.classList.toggle('active', !atEnd);
+}
+
+document.getElementById('carouselTrack').addEventListener('scroll', updateCarouselBtns);
 
 /* ---- PDF Modal ---- */
 function openModal(path, title) {
