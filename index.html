@@ -339,6 +339,16 @@
         .cert-title { font-size:0.82rem; font-weight:600; line-height:1.4; color:var(--text-primary); }
         .cert-date  { font-size:0.7rem; color:var(--text-muted); font-family:'JetBrains Mono',monospace; }
 
+        .cert-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:0.6rem; margin-bottom:1.75rem; }
+        .cert-tab {
+            background:var(--glass); border:1px solid var(--border); color:var(--text-secondary);
+            font-family:'JetBrains Mono',monospace; font-size:0.78rem; padding:0.5rem 1.1rem;
+            border-radius:999px; cursor:pointer; transition:var(--transition);
+        }
+        .cert-tab:hover { border-color:rgba(0,212,255,0.4); color:var(--text-primary); }
+        .cert-tab.active { border-color:var(--accent-cyan); color:var(--accent-cyan); background:rgba(0,212,255,0.08); box-shadow:0 0 14px rgba(0,212,255,0.25); }
+        .cert-card.hidden { display:none; }
+
         .carousel-controls { display:flex; justify-content:center; gap:0.75rem; margin-top:1.5rem; }
         .carousel-btn {
             width:42px; height:42px; border-radius:50%;
@@ -772,38 +782,48 @@
         </div>
 
         <div class="reveal">
+            <div class="cert-tabs" role="tablist">
+                <button class="cert-tab active" data-filter="all" role="tab">All</button>
+                <button class="cert-tab" data-filter="research" role="tab">Research &amp; Talks</button>
+                <button class="cert-tab" data-filter="training" role="tab">Certifications &amp; Training</button>
+            </div>
             <div class="carousel-track" id="carouselTrack">
-                <div class="cert-card" onclick="openModal('constancias/const4.jpg','ABAC Poster · 4th Cybersecurity Meeting for Industry 5.0')">
+                <div class="cert-card" data-cat="training" onclick="openModal('constancias/const8.jpg','Summer School: Deep Dive into Blockchain · University of Zurich (UZH)')">
+                    <div class="cert-preview"><img src="constancias/const8.jpg" alt="UZH blockchain summer school 2026"></div>
+                    <div class="cert-title">Summer School: Deep Dive into Blockchain · UZH</div>
+                    <div class="cert-date">2026</div>
+                </div>
+                <div class="cert-card" data-cat="research" onclick="openModal('constancias/const4.jpg','ABAC Poster · 4th Cybersecurity Meeting for Industry 5.0')">
                     <div class="cert-preview"><img src="constancias/const4.jpg" alt="ABAC poster 2025"></div>
                     <div class="cert-title">ABAC Poster · 4th Cybersecurity Meeting for Industry 5.0</div>
                     <div class="cert-date">2025</div>
                 </div>
-                <div class="cert-card" onclick="openModal('constancias/const5.jpg','3rd Cybersecurity Meeting for Industry 5.0')">
+                <div class="cert-card" data-cat="research" onclick="openModal('constancias/const5.jpg','3rd Cybersecurity Meeting for Industry 5.0')">
                     <div class="cert-preview"><img src="constancias/const5.jpg" alt="Cybersecurity meeting 2024"></div>
                     <div class="cert-title">3rd Cybersecurity Meeting for Industry 5.0</div>
                     <div class="cert-date">2024</div>
                 </div>
-                <div class="cert-card" onclick="openModal('constancias/const2.jpeg','Talk: Access Control in Supply Chain Applications · TopTamaulipas 2022')">
+                <div class="cert-card" data-cat="research" onclick="openModal('constancias/const2.jpeg','Talk: Access Control in Supply Chain Applications · TopTamaulipas 2022')">
                     <div class="cert-preview"><img src="constancias/const2.jpeg" alt="Talk access control 2022"></div>
                     <div class="cert-title">Talk: Access Control in Supply Chain Applications</div>
                     <div class="cert-date">2022</div>
                 </div>
-                <div class="cert-card" onclick="openModal('constancias/const3.jpg','Cloud Infrastructure &amp; Security · CINVESTAV Project')">
+                <div class="cert-card" data-cat="research" onclick="openModal('constancias/const3.jpg','Cloud Infrastructure &amp; Security · CINVESTAV Project')">
                     <div class="cert-preview"><img src="constancias/const3.jpg" alt="CINVESTAV cloud security 2023"></div>
                     <div class="cert-title">Cloud Infrastructure &amp; Security · CINVESTAV</div>
                     <div class="cert-date">2023</div>
                 </div>
-                <div class="cert-card" onclick="openModal('constancias/const6.jpg','English C1 Advanced · British Council EnglishScore')">
+                <div class="cert-card" data-cat="training" onclick="openModal('constancias/const6.jpg','English C1 Advanced · British Council EnglishScore')">
                     <div class="cert-preview"><img src="constancias/const6.jpg" alt="English C1 certificate 2024"></div>
                     <div class="cert-title">English C1 Advanced · British Council</div>
                     <div class="cert-date">2024</div>
                 </div>
-                <div class="cert-card" onclick="openModal('constancias/const1.jpeg','Workshop: Data Science with Python · TecNM Ciudad Valles')">
+                <div class="cert-card" data-cat="training" onclick="openModal('constancias/const1.jpeg','Workshop: Data Science with Python · TecNM Ciudad Valles')">
                     <div class="cert-preview"><img src="constancias/const1.jpeg" alt="Python workshop 2023"></div>
                     <div class="cert-title">Workshop: Data Science with Python · TecNM</div>
                     <div class="cert-date">2023</div>
                 </div>
-                <div class="cert-card" onclick="openModal('constancias/const7.jpg','Oracle Certified Foundations Associate · Oracle Cloud Infrastructure 2025')">
+                <div class="cert-card" data-cat="training" onclick="openModal('constancias/const7.jpg','Oracle Certified Foundations Associate · Oracle Cloud Infrastructure 2025')">
                     <div class="cert-preview"><img src="constancias/const7.jpg" alt="Oracle OCI certified 2025"></div>
                     <div class="cert-title">Oracle Certified Foundations Associate · OCI</div>
                     <div class="cert-date">2025</div>
@@ -985,6 +1005,20 @@ function updateCarouselBtns() {
 }
 
 document.getElementById('carouselTrack').addEventListener('scroll', updateCarouselBtns);
+
+/* ---- Certificate filter tabs ---- */
+document.querySelectorAll('.cert-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('.cert-tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('#carouselTrack .cert-card').forEach(card => {
+            card.classList.toggle('hidden', filter !== 'all' && card.dataset.cat !== filter);
+        });
+        document.getElementById('carouselTrack').scrollLeft = 0;
+        updateCarouselBtns();
+    });
+});
+updateCarouselBtns();
 
 /* ---- PDF Modal ---- */
 function openModal(path, title) {
