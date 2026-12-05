@@ -320,6 +320,8 @@
             scrollbar-width:none; padding-bottom:0.5rem;
         }
         .carousel-track::-webkit-scrollbar { display:none; }
+        /* Center cards when they fit; auto margins collapse to 0 when the track overflows */
+        .carousel-track::before, .carousel-track::after { content:''; margin:auto; }
         .cert-card {
             flex:0 0 210px; scroll-snap-align:start;
             background:var(--bg-card); border:1px solid var(--border);
@@ -788,9 +790,9 @@
                 <button class="cert-tab" data-filter="training" role="tab">Certifications &amp; Training</button>
             </div>
             <div class="carousel-track" id="carouselTrack">
-                <div class="cert-card" data-cat="training" onclick="openModal('constancias/const8.jpg','Summer School: Deep Dive into Blockchain · University of Zurich (UZH)')">
+                <div class="cert-card" data-cat="training" onclick="openModal('constancias/const8.jpg','Summer School: Deep Dive into Blockchain · University of Zurich, Switzerland')">
                     <div class="cert-preview"><img src="constancias/const8.jpg" alt="UZH blockchain summer school 2026"></div>
-                    <div class="cert-title">Summer School: Deep Dive into Blockchain · UZH</div>
+                    <div class="cert-title">Summer School: Deep Dive into Blockchain · University of Zurich, Switzerland</div>
                     <div class="cert-date">2026</div>
                 </div>
                 <div class="cert-card" data-cat="research" onclick="openModal('constancias/const4.jpg','ABAC Poster · 4th Cybersecurity Meeting for Industry 5.0')">
